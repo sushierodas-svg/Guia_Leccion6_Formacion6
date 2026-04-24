@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Didáctica - Liderazgo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        naranja: '#db6015',
+                        amarillo: '#f7be00',
+                        azuloscuro: '#244b5a',
+                        rojo: '#993921',
+                        azulclaro: '#f0f8ff',
+                        blanco: '#ffffff',
+                    },
+                    fontFamily: {
+                        sans: ['Segoe UI', 'Tahoma', 'Geneva', 'Verdana', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f0f8ff;
+            color: #244b5a;
+            overflow: hidden; /* Para simular una presentación/iframe cerrado */
+            touch-action: manipulation; /* Optimiza para toques en tablet/celular */
+        }
+        
+        .slide {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out;
+            height: 100vh;
+            width: 100vw;
+            overflow-y: auto;
+            padding: 2rem 4rem; /* Espacio para las flechas */
+        }
+        
+        .slide.active {
+            display: flex;
+            opacity: 1;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #db6015;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s, background 0.2s;
+            z-index: 50;
+        }
+
+        .nav-btn:hover {
+            background: #993921;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .nav-btn:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        .nav-btn.hidden {
+            display: none;
+        }
+
+        #prevBtn { left: 15px; }
+        #nextBtn { right: 15px; }
+
+        /* Estilos de botones interactivos */
+        .option-btn {
+            transition: all 0.2s;
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(36, 75, 90, 0.2);
+        }
+        .option-btn:active:not(:disabled) {
+            transform: translateY(1px);
+        }
+
+        .feedback-box {
+            display: none;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive paddings para móviles */
+        @media (max-width: 768px) {
+            .slide { padding: 1.5rem 3.5rem; }
+            h1 { font-size: 1.75rem !important; }
+            h2 { font-size: 1.5rem !important; }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navegación -->
+    <button id="prevBtn" class="nav-btn hidden" onclick="changeSlide(-1)" aria-label="Anterior">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-8 h-8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+        </svg>
+    </button>
+    <button id="nextBtn" class="nav-btn" onclick="changeSlide(1)" aria-label="Siguiente">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-8 h-8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+        </svg>
+    </button>
+
+    <!-- SLIDE 1: Portada -->
+    <div class="slide active" id="slide-1">
+        <div class="bg-blanco p-8 md:p-12 rounded-3xl shadow-xl border-t-8 border-naranja text-center max-w-2xl w-full">
+            <h3 class="text-azuloscuro font-bold tracking-widest uppercase text-sm mb-2">Colegio Escolaris</h3>
+            <span class="inline-block bg-amarillo text-azuloscuro font-bold px-4 py-1 rounded-full text-sm mb-6">Formación Ciudadana | 6° Primaria | Lección 6</span>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-azuloscuro mb-6">El Liderazgo Positivo</h1>
+            
+            <div class="flex justify-center mb-6">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-32 h-32 text-naranja" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
+                </svg>
+            </div>
+            
+            <p class="text-lg text-azuloscuro font-medium">¡Aprende a inspirar y guiar a otros trabajando en equipo!</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: Objetivos -->
+    <div class="slide" id="slide-2">
+        <div class="max-w-3xl w-full">
+            <h2 class="text-3xl font-bold text-naranja mb-8 text-center flex items-center justify-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                Objetivos de hoy
+            </h2>
+            <div class="grid gap-6">
+                <div class="bg-blanco p-6 rounded-2xl shadow-md border-l-8 border-amarillo flex items-center gap-4">
+                    <div class="bg-azulclaro text-azuloscuro rounded-full w-12 h-12 flex items-center justify-center font-bold text-xl shrink-0">1</div>
+                    <p class="text-xl font-medium">Comprender qué es el liderazgo positivo y cómo aplicarlo.</p>
+                </div>
+                <div class="bg-blanco p-6 rounded-2xl shadow-md border-l-8 border-rojo flex items-center gap-4">
+                    <div class="bg-azulclaro text-azuloscuro rounded-full w-12 h-12 flex items-center justify-center font-bold text-xl shrink-0">2</div>
+                    <p class="text-xl font-medium">Identificar las características y actitudes de un buen líder escolar.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: Activación -->
+    <div class="slide" id="slide-3">
+        <div class="bg-azuloscuro text-blanco p-8 md:p-12 rounded-3xl shadow-xl max-w-3xl w-full text-center">
+            <h2 class="text-3xl font-bold text-amarillo mb-6">Antes de empezar...</h2>
+            
+            <div class="bg-white/10 p-6 rounded-xl mb-8">
+                <p class="text-2xl font-medium mb-4">¿Alguna vez has tenido que organizar a tus compañeros para hacer un trabajo en grupo?</p>
+                <p class="text-lg text-azulclaro italic">Piensa un momento: ¿Fue fácil ponerse de acuerdo? ¿Cómo lograste que todos participaran?</p>
+            </div>
+            
+            <div class="flex justify-center gap-6">
+                <div class="flex flex-col items-center">
+                    <span class="text-5xl mb-2">🤔</span>
+                    <span class="text-sm font-bold uppercase tracking-wider">Reflexiona</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="text-5xl mb-2">💡</span>
+                    <span class="text-sm font-bold uppercase tracking-wider">Recuerda</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: Palabras Clave -->
+    <div class="slide" id="slide-4">
+        <h2 class="text-3xl font-bold text-naranja mb-8 text-center">Palabras Clave</h2>
+        <div class="grid md:grid-cols-3 gap-6 max-w-5xl w-full">
+            <div class="bg-blanco p-6 rounded-2xl shadow-lg text-center border-t-4 border-naranja">
+                <div class="bg-naranja text-blanco w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">🌟</div>
+                <h3 class="font-bold text-xl text-azuloscuro mb-2">Líder</h3>
+                <p class="text-gray-600">Persona que guía e inspira a un grupo para lograr metas juntos, escuchando a todos.</p>
+            </div>
+            <div class="bg-blanco p-6 rounded-2xl shadow-lg text-center border-t-4 border-amarillo">
+                <div class="bg-amarillo text-azuloscuro w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">❤️</div>
+                <h3 class="font-bold text-xl text-azuloscuro mb-2">Empatía</h3>
+                <p class="text-gray-600">Capacidad de ponerse en el lugar del otro y comprender cómo se siente.</p>
+            </div>
+            <div class="bg-blanco p-6 rounded-2xl shadow-lg text-center border-t-4 border-azuloscuro">
+                <div class="bg-azuloscuro text-blanco w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">🤝</div>
+                <h3 class="font-bold text-xl text-azuloscuro mb-2">Equipo</h3>
+                <p class="text-gray-600">Grupo de personas unidas y trabajando colaborativamente hacia un mismo objetivo.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: Contenido Principal -->
+    <div class="slide" id="slide-5">
+        <div class="max-w-4xl w-full flex flex-col md:flex-row items-center gap-8 bg-blanco p-8 rounded-3xl shadow-lg">
+            <div class="flex-1">
+                <h2 class="text-3xl font-bold text-naranja mb-4">¿Qué NO es el liderazgo?</h2>
+                <p class="text-xl text-azuloscuro mb-6 leading-relaxed">
+                    Muchas veces confundimos a un líder con un "jefe" que solo da órdenes. 
+                    <br><br>
+                    <strong>Ser líder no es:</strong>
+                    <ul class="list-none space-y-2 mt-4 text-lg">
+                        <li class="flex items-center gap-2"><span class="text-rojo">❌</span> Mandar sin escuchar.</li>
+                        <li class="flex items-center gap-2"><span class="text-rojo">❌</span> Creerse mejor que los demás.</li>
+                        <li class="flex items-center gap-2"><span class="text-rojo">❌</span> Hacer todo el trabajo solo.</li>
+                    </ul>
+                </p>
+            </div>
+            <div class="flex-1 bg-azulclaro p-6 rounded-2xl flex justify-center border-2 border-rojo border-dashed">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-48 h-48 text-rojo opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: Exploración Visual Interactiva -->
+    <div class="slide" id="slide-6">
+        <h2 class="text-3xl font-bold text-naranja mb-6 text-center">Toca para descubrir: Rasgos del Líder</h2>
+        <p class="text-center text-azuloscuro mb-8 font-medium">Haz clic en cada botón para explorar qué herramientas usa un buen líder escolar.</p>
+        
+        <div class="grid md:grid-cols-3 gap-6 max-w-4xl w-full">
+            <!-- Botón 1 -->
+            <div class="text-center">
+                <button onclick="showInfo('info-oidos', this)" class="bg-amarillo text-azuloscuro font-bold w-full py-4 rounded-xl shadow-md hover:bg-naranja hover:text-blanco transition-colors option-btn text-xl">
+                    👂 Oídos atentos
+                </button>
+                <div id="info-oidos" class="hidden mt-4 bg-blanco p-4 rounded-lg shadow border border-amarillo text-azuloscuro text-sm">
+                    Para <b>escuchar</b> todas las ideas del equipo, respetando cada opinión aunque sea diferente.
+                </div>
+            </div>
+            <!-- Botón 2 -->
+            <div class="text-center">
+                <button onclick="showInfo('info-corazon', this)" class="bg-rojo text-blanco font-bold w-full py-4 rounded-xl shadow-md hover:bg-naranja transition-colors option-btn text-xl">
+                    ❤️ Corazón grande
+                </button>
+                <div id="info-corazon" class="hidden mt-4 bg-blanco p-4 rounded-lg shadow border border-rojo text-azuloscuro text-sm">
+                    Para tener <b>empatía</b>, comprender si un compañero está triste o necesita ayuda extra.
+                </div>
+            </div>
+            <!-- Botón 3 -->
+            <div class="text-center">
+                <button onclick="showInfo('info-manos', this)" class="bg-azuloscuro text-blanco font-bold w-full py-4 rounded-xl shadow-md hover:bg-naranja transition-colors option-btn text-xl">
+                    🤝 Manos listas
+                </button>
+                <div id="info-manos" class="hidden mt-4 bg-blanco p-4 rounded-lg shadow border border-azuloscuro text-azuloscuro text-sm">
+                    Para <b>colaborar</b> y trabajar junto a los demás, el líder guía con el ejemplo y también trabaja.
+                </div>
+            </div>
+        </div>
+        <script>
+            function showInfo(id, btn) {
+                document.getElementById(id).classList.toggle('hidden');
+                document.getElementById(id).classList.add('animate-[slideUp_0.3s_ease-out]');
+            }
+        </script>
+    </div>
+
+    <!-- SLIDE 7: Actividad de Comprensión -->
+    <div class="slide" id="slide-7">
+        <div class="bg-blanco p-8 rounded-3xl shadow-xl max-w-3xl w-full">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="bg-naranja text-blanco px-3 py-1 rounded-full text-sm font-bold">Actividad 1</span>
+                <h2 class="text-2xl font-bold text-azuloscuro">Comprueba lo aprendido</h2>
+            </div>
+            
+            <p class="text-xl font-medium text-azuloscuro mb-6">¿Qué hace un líder positivo cuando surge un problema en el equipo escolar?</p>
+            
+            <div class="space-y-4" id="act1-options">
+                <button onclick="checkAct1(false, this)" class="w-full text-left p-4 rounded-xl border-2 border-gray-200 hover:border-naranja hover:bg-azulclaro transition-all font-medium text-lg option-btn">
+                    A) Regaña a los que se equivocaron y hace el trabajo solo.
+                </button>
+                <button onclick="checkAct1(true, this)" class="w-full text-left p-4 rounded-xl border-2 border-gray-200 hover:border-naranja hover:bg-azulclaro transition-all font-medium text-lg option-btn">
+                    B) Mantiene la calma, escucha a todos y buscan juntos una solución.
+                </button>
+                <button onclick="checkAct1(false, this)" class="w-full text-left p-4 rounded-xl border-2 border-gray-200 hover:border-naranja hover:bg-azulclaro transition-all font-medium text-lg option-btn">
+                    C) Se rinde y pide a la maestra que cambie los grupos.
+                </button>
+            </div>
+
+            <!-- Feedback -->
+            <div id="act1-feedback" class="feedback-box mt-6 p-4 rounded-xl text-center">
+                <p id="act1-msg" class="text-lg font-bold mb-4"></p>
+                <button id="act1-retry" onclick="resetAct1()" class="bg-azuloscuro text-blanco px-6 py-2 rounded-lg font-bold hover:bg-naranja transition-colors hidden">Reintentar</button>
+                <button id="act1-next" onclick="changeSlide(1)" class="bg-naranja text-blanco px-6 py-2 rounded-lg font-bold hover:bg-amarillo hover:text-azuloscuro transition-colors hidden">¡Excelente! Continuar</button>
+            </div>
+        </div>
+        <script>
+            function checkAct1(isCorrect, btn) {
+                const options = document.getElementById('act1-options').querySelectorAll('button');
+                options.forEach(b => b.disabled = true); // Bloquear botones
+                
+                const feedback = document.getElementById('act1-feedback');
+                const msg = document.getElementById('act1-msg');
+                const retry = document.getElementById('act1-retry');
+                const next = document.getElementById('act1-next');
+
+                feedback.style.display = 'block';
+
+                if(isCorrect) {
+                    btn.classList.replace('border-gray-200', 'border-green-500');
+                    btn.classList.add('bg-green-100');
+                    feedback.className = 'feedback-box mt-6 p-4 rounded-xl text-center bg-green-100 border border-green-400';
+                    msg.innerHTML = "✅ ¡Correcto! Un líder busca soluciones en equipo y mantiene un ambiente positivo.";
+                    msg.className = "text-lg font-bold mb-4 text-green-800";
+                    retry.classList.add('hidden');
+                    next.classList.remove('hidden');
+                } else {
+                    btn.classList.replace('border-gray-200', 'border-red-500');
+                    btn.classList.add('bg-red-100');
+                    feedback.className = 'feedback-box mt-6 p-4 rounded-xl text-center bg-red-100 border border-red-400';
+                    msg.innerHTML = "❌ Esa no es la mejor actitud. Un líder no culpa ni se rinde, busca colaborar. ¡Inténtalo de nuevo!";
+                    msg.className = "text-lg font-bold mb-4 text-red-800";
+                    retry.classList.remove('hidden');
+                    next.classList.add('hidden');
+                }
+            }
+
+            function resetAct1() {
+                const options = document.getElementById('act1-options').querySelectorAll('button');
+                options.forEach(b => {
+                    b.disabled = false;
+                    b.className = "w-full text-left p-4 rounded-xl border-2 border-gray-200 hover:border-naranja hover:bg-azulclaro transition-all font-medium text-lg option-btn";
+                });
+                document.getElementById('act1-feedback').style.display = 'none';
+            }
+        </script>
+    </div>
+
+    <!-- SLIDE 8: Juego Educativo -->
+    <div class="slide" id="slide-8">
+        <div class="max-w-4xl w-full">
+            <h2 class="text-3xl font-bold text-naranja mb-2 text-center">Juego: ¿Líder o Jefe?</h2>
+            <p class="text-center text-azuloscuro mb-8 font-medium">Toca TODAS las frases que describan a un LÍDER POSITIVO.</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-2 gap-4" id="game-cards">
+                <!-- Tarjetas -->
+                <button onclick="toggleCard(this, true)" class="game-btn bg-blanco p-6 rounded-xl shadow border-2 border-transparent text-lg font-medium text-azuloscuro hover:shadow-lg transition-all text-center">
+                    "Yo te ayudo a entender la tarea."
+                </button>
+                <button onclick="toggleCard(this, false)" class="game-btn bg-blanco p-6 rounded-xl shadow border-2 border-transparent text-lg font-medium text-azuloscuro hover:shadow-lg transition-all text-center">
+                    "Se hace como yo digo."
+                </button>
+                <button onclick="toggleCard(this, true)" class="game-btn bg-blanco p-6 rounded-xl shadow border-2 border-transparent text-lg font-medium text-azuloscuro hover:shadow-lg transition-all text-center">
+                    "¡Buen trabajo equipo!"
+                </button>
+                <button onclick="toggleCard(this, false)" class="game-btn bg-blanco p-6 rounded-xl shadow border-2 border-transparent text-lg font-medium text-azuloscuro hover:shadow-lg transition-all text-center">
+                    "Ese error fue culpa tuya."
+                </button>
+            </div>
+
+            <div class="mt-8 text-center">
+                <button onclick="checkGame()" class="bg-azuloscuro text-blanco px-8 py-3 rounded-full font-bold text-xl hover:bg-naranja transition-colors shadow-lg">Verificar Respuestas</button>
+            </div>
+
+            <div id="game-feedback" class="feedback-box mt-6 p-4 rounded-xl text-center mx-auto max-w-lg"></div>
+        </div>
+        <script>
+            function toggleCard(btn, isLeader) {
+                btn.classList.toggle('selected');
+                if (btn.classList.contains('selected')) {
+                    btn.classList.replace('bg-blanco', 'bg-amarillo');
+                    btn.dataset.isLeader = isLeader;
+                } else {
+                    btn.classList.replace('bg-amarillo', 'bg-blanco');
+                    delete btn.dataset.isLeader;
+                }
+            }
+
+            function checkGame() {
+                const buttons = document.querySelectorAll('.game-btn');
+                let allCorrect = true;
+                let selectedCount = 0;
+
+                buttons.forEach(btn => {
+                    const isSelected = btn.classList.contains('selected');
+                    const shouldBeSelected = btn.getAttribute('onclick').includes('true');
+
+                    if (isSelected) selectedCount++;
+
+                    if ((isSelected && !shouldBeSelected) || (!isSelected && shouldBeSelected)) {
+                        allCorrect = false;
+                    }
+                });
+
+                const feedback = document.getElementById('game-feedback');
+                feedback.style.display = 'block';
+
+                if (selectedCount === 0) {
+                    feedback.className = 'feedback-box mt-6 p-4 rounded-xl text-center bg-blue-100 border border-blue-400 text-blue-800 font-bold';
+                    feedback.innerHTML = "Toca las frases antes de verificar.";
+                    return;
+                }
+
+                if (allCorrect) {
+                    feedback.className = 'feedback-box mt-6 p-4 rounded-xl text-center bg-green-100 border border-green-400 text-green-800 font-bold';
+                    feedback.innerHTML = "🌟 ¡Genial! Has identificado perfectamente las actitudes de un líder. (Presiona la flecha derecha para continuar)";
+                } else {
+                    feedback.className = 'feedback-box mt-6 p-4 rounded-xl text-center bg-red-100 border border-red-400 text-red-800 font-bold';
+                    feedback.innerHTML = "❌ Algunas no son correctas. Recuerda: un líder ayuda y motiva, no manda ni culpa. <br><button onclick='resetGame()' class='mt-3 bg-red-600 text-white px-4 py-1 rounded'>Reintentar</button>";
+                }
+            }
+
+            function resetGame() {
+                const buttons = document.querySelectorAll('.game-btn');
+                buttons.forEach(btn => {
+                    btn.classList.remove('selected');
+                    btn.classList.replace('bg-amarillo', 'bg-blanco');
+                    delete btn.dataset.isLeader;
+                });
+                document.getElementById('game-feedback').style.display = 'none';
+            }
+        </script>
+    </div>
+
+    <!-- SLIDE 9: Aplicación Práctica -->
+    <div class="slide" id="slide-9">
+        <div class="bg-blanco p-8 rounded-3xl shadow-xl max-w-4xl w-full">
+            <h2 class="text-2xl font-bold text-naranja mb-6 border-b-2 border-amarillo pb-2">Aplicación Práctica en Clase Online</h2>
+            
+            <div class="flex flex-col md:flex-row gap-6 items-center">
+                <div class="flex-1 text-lg text-azuloscuro">
+                    <p class="mb-4 bg-azulclaro p-4 rounded-xl border-l-4 border-azuloscuro">
+                        <b>Caso:</b> Están haciendo un póster digital en grupo. Ana, una de tus compañeras, tiene problemas con su internet y no logra agregar sus imágenes. El tiempo se acaba. 
+                    </p>
+                    <p class="font-bold mb-4">Como líder de tu grupo, ¿qué es lo primero que le dices?</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 mt-6" id="app-options">
+                <button onclick="checkApp(false, this)" class="bg-blanco border-2 border-gray-300 p-4 rounded-xl text-left font-medium text-lg hover:border-naranja transition-colors option-btn">
+                    "Ana, te vas a quedar sin nota si no lo subes ya."
+                </button>
+                <button onclick="checkApp(true, this)" class="bg-blanco border-2 border-gray-300 p-4 rounded-xl text-left font-medium text-lg hover:border-naranja transition-colors option-btn">
+                    "Tranquila Ana, mándanos las fotos por chat y nosotros las agregamos por ti."
+                </button>
+            </div>
+
+            <div id="app-feedback" class="feedback-box mt-6 p-4 rounded-xl text-center hidden">
+                <p id="app-msg" class="text-lg font-bold mb-3"></p>
+                <button onclick="resetApp()" id="app-retry" class="bg-rojo text-blanco px-6 py-2 rounded-lg font-bold hover:bg-naranja hidden">Intentar de nuevo</button>
+            </div>
+        </div>
+        <script>
+            function checkApp(isCorrect, btn) {
+                const options = document.getElementById('app-options').querySelectorAll('button');
+                options.forEach(b => b.disabled = true);
+                
+                const feedback = document.getElementById('app-feedback');
+                const msg = document.getElementById('app-msg');
+                const retry = document.getElementById('app-retry');
+
+                feedback.classList.remove('hidden');
+
+                if(isCorrect) {
+                    btn.classList.add('bg-green-100', 'border-green-500');
+                    feedback.className = 'feedback-box mt-6 p-4 rounded-xl text-center bg-green-100 border border-green-400';
+                    msg.innerHTML = "✅ ¡Excelente decisión! La empatía y la colaboración salvan el trabajo en equipo.";
+                    msg.className = "text-lg font-bold mb-3 text-green-800";
+                    retry.classList.add('hidden');
+                } else {
+                    btn.classList.add('bg-red-100', 'border-red-500');
+                    feedback.className = 'feedback-box mt-6 p-4 rounded-xl text-center bg-red-100 border border-red-400';
+                    msg.innerHTML = "❌ Esa frase causa estrés y no resuelve el problema. Un líder apoya a su equipo. Piensa en otra opción.";
+                    msg.className = "text-lg font-bold mb-3 text-red-800";
+                    retry.classList.remove('hidden');
+                }
+            }
+            function resetApp() {
+                const options = document.getElementById('app-options').querySelectorAll('button');
+                options.forEach(b => {
+                    b.disabled = false;
+                    b.className = "bg-blanco border-2 border-gray-300 p-4 rounded-xl text-left font-medium text-lg hover:border-naranja transition-colors option-btn";
+                });
+                document.getElementById('app-feedback').classList.add('hidden');
+            }
+        </script>
+    </div>
+
+    <!-- SLIDE 10: Repaso Final (1 Pregunta Clave de Consolidación) -->
+    <div class="slide" id="slide-10">
+        <div class="bg-azuloscuro text-blanco p-8 rounded-3xl shadow-xl max-w-2xl w-full text-center">
+            <h2 class="text-3xl font-bold text-amarillo mb-6">Repaso Rápido 🧠</h2>
+            <p class="text-xl mb-8">Completa la frase correctamente tocando la opción:</p>
+            
+            <p class="text-2xl font-medium mb-6 bg-white/10 p-4 rounded-lg">
+                "Un verdadero líder escolar es aquel que..."
+            </p>
+
+            <div class="space-y-4" id="review-options">
+                <button onclick="checkReview(false, this)" class="w-full bg-blanco text-azuloscuro font-bold p-4 rounded-xl hover:bg-amarillo transition-colors option-btn">
+                    Manda a todos porque sabe más.
+                </button>
+                <button onclick="checkReview(true, this)" class="w-full bg-blanco text-azuloscuro font-bold p-4 rounded-xl hover:bg-amarillo transition-colors option-btn">
+                    Inspira, escucha y trabaja junto a su equipo.
+                </button>
+                <button onclick="checkReview(false, this)" class="w-full bg-blanco text-azuloscuro font-bold p-4 rounded-xl hover:bg-amarillo transition-colors option-btn">
+                    Hace el trabajo solo para terminar rápido.
+                </button>
+            </div>
+
+            <div id="review-feedback" class="feedback-box mt-6 p-4 rounded-xl hidden bg-white/20">
+                <p id="review-msg" class="text-xl font-bold"></p>
+                <button onclick="resetReview()" id="review-retry" class="mt-4 bg-rojo px-6 py-2 rounded font-bold hidden">Reintentar</button>
+            </div>
+        </div>
+        <script>
+            function checkReview(isCorrect, btn) {
+                const feedback = document.getElementById('review-feedback');
+                const msg = document.getElementById('review-msg');
+                const retry = document.getElementById('review-retry');
+                
+                document.getElementById('review-options').style.display = 'none';
+                feedback.classList.remove('hidden');
+
+                if(isCorrect) {
+                    msg.innerHTML = "🌟 ¡PERFECTO! Has comprendido la esencia del liderazgo.";
+                    msg.className = "text-xl font-bold text-amarillo";
+                    retry.classList.add('hidden');
+                } else {
+                    msg.innerHTML = "Mmm... esa no es la mejor característica. ¡Tú puedes!";
+                    msg.className = "text-xl font-bold text-blanco";
+                    retry.classList.remove('hidden');
+                }
+            }
+            function resetReview() {
+                document.getElementById('review-options').style.display = 'block';
+                document.getElementById('review-feedback').classList.add('hidden');
+            }
+        </script>
+    </div>
+
+    <!-- SLIDE 11: Metacognición -->
+    <div class="slide" id="slide-11">
+        <div class="max-w-3xl w-full text-center">
+            <h2 class="text-4xl font-bold text-naranja mb-8">Hora de Reflexionar</h2>
+            
+            <div class="bg-blanco p-8 rounded-3xl shadow-lg border-t-8 border-azuloscuro mb-8">
+                <h3 class="text-2xl font-bold text-azuloscuro mb-4">¿Qué aprendí sobre mí hoy?</h3>
+                <p class="text-lg text-gray-700 mb-6">
+                    Todos tenemos algo de líderes por dentro. Toca la característica que crees que es tu superpoder personal al trabajar en equipo:
+                </p>
+                
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button class="bg-azulclaro text-azuloscuro border-2 border-azuloscuro px-6 py-3 rounded-full font-bold hover:bg-azuloscuro hover:text-blanco transition-colors" onclick="showMetacogMsg()">Soy buen oyente</button>
+                    <button class="bg-azulclaro text-azuloscuro border-2 border-azuloscuro px-6 py-3 rounded-full font-bold hover:bg-azuloscuro hover:text-blanco transition-colors" onclick="showMetacogMsg()">Doy buenas ideas</button>
+                    <button class="bg-azulclaro text-azuloscuro border-2 border-azuloscuro px-6 py-3 rounded-full font-bold hover:bg-azuloscuro hover:text-blanco transition-colors" onclick="showMetacogMsg()">Animo a mis amigos</button>
+                    <button class="bg-azulclaro text-azuloscuro border-2 border-azuloscuro px-6 py-3 rounded-full font-bold hover:bg-azuloscuro hover:text-blanco transition-colors" onclick="showMetacogMsg()">Organizo el trabajo</button>
+                </div>
+
+                <div id="metacog-msg" class="hidden mt-6 text-xl font-bold text-naranja animate-[slideUp_0.3s_ease-out]">
+                    ¡Excelente! Sigue usando ese superpoder en todas tus clases de Escolaris.
+                </div>
+            </div>
+        </div>
+        <script>
+            function showMetacogMsg() {
+                document.getElementById('metacog-msg').classList.remove('hidden');
+            }
+        </script>
+    </div>
+
+    <!-- SLIDE 12: Cierre -->
+    <div class="slide" id="slide-12">
+        <div class="bg-gradient-to-br from-naranja to-rojo p-10 md:p-16 rounded-3xl shadow-2xl max-w-2xl w-full text-center text-blanco border-4 border-amarillo relative overflow-hidden">
+            <!-- Confeti visual (simulado con formas) -->
+            <div class="absolute top-2 left-4 text-3xl">✨</div>
+            <div class="absolute bottom-4 right-8 text-4xl">🌟</div>
+            <div class="absolute top-10 right-10 text-2xl">🎉</div>
+            
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-24 h-24 text-amarillo mx-auto mb-6" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4">¡Misión Cumplida!</h1>
+            <p class="text-xl mb-6">Has completado la Lección 6 de Formación Ciudadana.</p>
+            
+            <div class="bg-blanco text-azuloscuro p-4 rounded-xl inline-block font-bold text-lg">
+                Recuerda: Un líder de Escolaris escucha, ayuda y trabaja en equipo.
+            </div>
+        </div>
+    </div>
+
+    <!-- Script de Navegación Lógica -->
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function updateNavigation() {
+            // Ocultar/Mostrar flechas según el slide
+            if (currentSlideIndex === 0) {
+                prevBtn.classList.add('hidden');
+            } else {
+                prevBtn.classList.remove('hidden');
+            }
+
+            if (currentSlideIndex === slides.length - 1) {
+                nextBtn.classList.add('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+            }
+        }
+
+        function changeSlide(direction) {
+            // Remover clase active del slide actual
+            slides[currentSlideIndex].classList.remove('active');
+            
+            // Actualizar índice
+            currentSlideIndex += direction;
+            
+            // Seguridad por si acaso
+            if (currentSlideIndex < 0) currentSlideIndex = 0;
+            if (currentSlideIndex >= slides.length) currentSlideIndex = slides.length - 1;
+
+            // Añadir clase active al nuevo slide
+            slides[currentSlideIndex].classList.add('active');
+            
+            updateNavigation();
+        }
+
+        // Inicializar
+        updateNavigation();
+    </script>
+</body>
+</html>
